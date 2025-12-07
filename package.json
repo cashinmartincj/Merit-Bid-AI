@@ -1,0 +1,20 @@
+{
+  "name": "meritbidai",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:css": "tailwindcss -i ./Scripts/input.css -o ./Scripts/static/tailwind.output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://VDCAutomation-DevTeam@dev.azure.com/VDCAutomation-DevTeam/AI%20Bid/_git/MeritBidAI"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

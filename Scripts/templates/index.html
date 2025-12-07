@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Merit Bid AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tailwind.output.css') }}">
+    <!-- fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/xlsx.mini.min.js"></script>
+    <script src="https://unpkg.com/@heroicons/vue@2.0.18/24/outline/swap-horizontal.svg"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.10.1/lottie.min.js"></script>
+    <script defer>
+    // Simple SPA Router using hash routing
+    function showPage(pageId) {
+      document.querySelectorAll('main').forEach(el => el.classList.add('hidden'));
+      document.getElementById(pageId)?.classList.remove('hidden');
+    }
+
+    window.addEventListener('hashchange', () => {
+      const page = location.hash.replace('#', '') || 'home';
+      showPage(page);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const page = location.hash.replace('#', '') || 'home';
+      showPage(page);
+    });
+  </script>
+</head>
+<body class="overflow-hidden">
+    <!-- ─────────────────────────────────────────────────────────────────────────── -->
+    <!-- Hero Section                                                                -->
+    <!-- ─────────────────────────────────────────────────────────────────────────── -->
+    <main id='home' class="h-lvh w-lvw flex flex-col md:flex-row items-center justify-center p-6 md:p-8">
+        <div class="w-full md:w-1/2 text-left flex flex-col items-start justify-center h-full p-6 md:p-8">
+            <div class="flex flex-col items-start justify-center mx-auto">
+                <img src="{{ url_for('static', filename='Merit full logo.png') }}" alt="Merit logo" class="w-12 md:w-20 h-auto">
+                <h1 class="text-4xl font-bold text-black raleway mt-8">Welcome to your</h1>
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#00b3e4] via-purple-500 to-pink-500 text-transparent bg-clip-text raleway">BID AI Assistant</h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8 quicksand ">Choose how you'd like to interact below.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="#chat" class="bg-black text-white px-8 py-2 rounded-lg text-lg font-medium hover:bg-blue-700 transition shadow-lg quicksand">
+                        Chat with AI
+                    </a>
+                    <a href="#documentation" class="bg-gray-100 text-gray-800 px-8 py-2 rounded-lg text-lg font-medium hover:bg-gray-200 transition shadow-lg border quicksand">
+                        Work with Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="w-full md:w-1/2 h-full bg-gray-300 rounded-3xl flex items-center justify-center">
+            <div id="lottie-animation" class="w-80 h-auto"></div>
+        </div>
+    </main>
+
+     <!-- <main id='home' class="h-lvh w-lvw flex flex-col md:flex-row items-center justify-center">
+        <div class="w-full md:w-1/2 p-2 md:p-4 h-full flex items-center justify-center bg-center bg-cover bg-no-repeat pointer-events-none" style="background-image: url('/static/hero-section.png');">
+        </div>
+        <div class="w-full md:w-1/2 text-left flex flex-col items-start justify-center h-full p-6 md:p-8">
+            <div class="flex flex-col items-start justify-center mx-auto">
+                <img src="{{ url_for('static', filename='Merit full logo.png') }}" alt="Merit logo" class="w-12 md:w-20 h-auto">
+                <h1 class="text-4xl font-bold text-black raleway mt-8">Welcome to your</h1>
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-[#00b3e4] via-purple-500 to-pink-500 text-transparent bg-clip-text raleway">BID AI Assistant</h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8 quicksand ">Choose how you'd like to interact below.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="#chat" class="bg-black text-white px-8 py-2 rounded-lg text-lg font-medium hover:bg-blue-700 transition shadow-lg quicksand">
+                        Chat with AI
+                    </a>
+                    <a href="#documentation" class="bg-gray-100 text-gray-800 px-8 py-2 rounded-lg text-lg font-medium hover:bg-gray-200 transition shadow-lg border quicksand">
+                        Work with Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main> -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────────────────── -->
+    <!-- chat tab content                                                            -->
+    <!-- ─────────────────────────────────────────────────────────────────────────── -->
+
+
+    <main id="chat" class="h-[100vh] flex flex-col text-gray-800 ">
+          <div class="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-20 pointer-events-none -z-50"
+       style="background-image: url('/static/background-gradient.jpg');"></div>
+
+        <!-- Header -->
+        <nav class="bg-white shadow-sm border-b border-gray-200 px-6 py-2 sticky top-0 z-20">
+            <h1 class="text-xl font-semibold text-center raleway text-[#00b4e5]">BID AI Assistant</h1>
+        </nav>
+
+        <!-- Back Button -->
+        <a href="#home" class="fixed top-2 left-4 z-30 bg-white border border-gray-300 hover:border-[#00b4e5] text-blue-600 px-4 py-1 rounded-full text-sm">
+            ← Back to Home
+        </a>
+
+        <!-- Chat Section -->
+        <div class="flex-1 flex flex-col overflow-hidden container mx-auto">
+
+            <!-- Chat Messages -->
+            <div id="content" class="flex-1 overflow-y-auto px-4 py-6 space-y-4" style="scroll-behavior: smooth;">
+                <div id="conversation" class="space-y-4">
+                    <!-- Chat messages will appear here -->
+                </div>
+            </div>
+
+            <!-- Chat Input Form -->
+            <div class="p-2 sticky bottom-0 z-40 ">
+                <form id="upload-question-form" action="/process" method="post" enctype="multipart/form-data" class="flex md:flex-row flex-col items-end md:items-start justify-center gap-3">
+                    
+                    <!-- Textarea -->
+                    <div class="flex-1 relative w-full">
+                        <textarea
+                            name="question"
+                            id="question"
+                            rows="1"
+                            class="w-full resize-none min-h-[40px] max-h-[200px] rounded-lg border border-gray-300 p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none overflow-y-auto"
+                            placeholder="Message me here"
+                        ></textarea>
+
+
+                        <div id="attachment-preview" class="hidden text-xs text-black "></div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex items-center justify-center gap-2">
+                        <!-- Send Button -->
+                        <button type="submit" id="send-button"
+                            class="bg-blue-600 text-white px-4 py-1 rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
+                            disabled>
+                            Send
+                        </button>
+                        <!-- Upload Button -->
+                        <button type="button" id="attach-button" class="bg-white border px-4 py-1 rounded-lg">
+                        📎 Attach
+                        </button>
+                        <input type="file" id="file-input" name="document" accept="*/*" style="display: none;">
+
+                    </div>
+                </form>
+
+            <!-- Upload Progress -->
+            <div id="upload-progress-container" class="-mt-2">
+                <progress id="upload-progress" value="0" max="100" class="w-full h-1 bg-gray-200 rounded-full overflow-hidden"></progress>
+            </div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- ─────────────────────────────────────────────────────────────────────────── -->
+    <!-- folder tab content                                                          -->
+    <!-- ─────────────────────────────────────────────────────────────────────────── -->
+    <main id="documentation" class="h-lvh overflow-y-auto">
+        <div class="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-20 pointer-events-none -z-50"
+       style="background-image: url('/static/background-gradient.jpg');"></div>
+        <!-- Header -->
+        <nav class="bg-white shadow-sm border-b border-gray-200 px-6 py-2 sticky top-0 z-20">
+            <h1 class="text-xl font-semibold text-center raleway text-[#00b4e5]">BID AI Assistant</h1>
+        </nav>
+        <!-- Back Button -->
+        <a href="#home" class="fixed top-2 left-4 z-30 bg-white border border-gray-300 hover:border-[#00b4e5] text-blue-600 px-4 py-1 rounded-full text-sm">
+            ← Back to Home
+        </a>
+        <div class="max-w-4xl mx-auto space-y-6 h-[calc(100vh-4rem)] overflow-hidden flex flex-col items-center justify-center">
+
+            <!-- Header -->
+            <h2 class="text-xl md:text-4xl mb-2 font-bold raleway text-black text-center">Work with Documentation</h2>
+
+            <div class="flex flex-col w-3/5">
+                <!-- Tab Switcher -->
+                <div class="flex justify-between gap-4">
+                    <button id="tab-process" class="tab-button flex items-center gap-2 px-4 py-2 bg-blue-100 w-1/2 text-blue-700 rounded-t-md font-semibold hover:bg-blue-200 transition" data-tab="process">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" />
+                        </svg>
+                        Document Review
+                    </button>
+                    <button id="tab-compare" class="tab-button flex items-center gap-2 px-4 py-2 bg-gray-100 w-1/2 text-gray-700 rounded-t-md font-semibold hover:bg-gray-400 transition" data-tab="compare">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 0 0-3.7-3.7 48.678 48.678 0 0 0-7.324 0 4.006 4.006 0 0 0-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 0 0 3.7 3.7 48.656 48.656 0 0 0 7.324 0 4.006 4.006 0 0 0 3.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3-3 3" />
+                        </svg>
+                        Compare Files
+                    </button>
+
+                </div>
+
+                <!-- Tab Content: Process Folder -->
+                <div id="tab-process-content" class="tab-content bg-blue-100 p-2 md:p-4 lg:p-24">
+                    <form id="folder-form" class="space-y-4">
+                        <div>
+                        <label for="folder-path" class="block text-sm font-medium text-gray-700">
+                            Selected Folder
+                        </label>
+                        <input type="text" id="folder-path" readonly placeholder="No folder selected"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 
+                                text-sm bg-gray-100 cursor-not-allowed">
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="button" id="browse-folder"
+                            class="bg-white border border-black text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-md transition w-full sm:w-auto">
+                            Browse
+                        </button>
+                        <input type="file" id="folder-input" webkitdirectory directory multiple class="hidden" />
+
+                        <!-- Disabled state with tooltip -->
+                        <div class="relative group w-full sm:w-auto">
+                            <button type="button" id="process-folder" disabled
+                            class="bg-black text-white px-4 py-2 rounded-md opacity-50 cursor-not-allowed flex items-center gap-2 w-full sm:w-auto">
+                            Submit to Save Output
+                            </button>
+                            <span class="absolute hidden group-hover:block bg-black text-white text-xs rounded px-2 py-1 w-56 -left-4 top-12 z-50">
+                            Please select a folder before submitting.
+                            </span>
+                        </div>
+                        </div>
+                    </form>
+                    </div>
+
+
+                <!-- Tab Content: Compare Files -->
+                <div id="tab-compare-content" class="tab-content hidden  bg-gray-200 p-2 md:p-4 lg:p-20">
+                    <form id="document-form" enctype="multipart/form-data" class="space-y-6">
+                        <div class="flex flex-col gap-4 md:flex-row md:gap-8">
+                            <!-- Old Version Upload -->
+                            <div class="flex flex-col gap-2 w-full md:w-1/2">
+                                <div class="flex items-center gap-2">
+                                <label for="old-version-input" class="text-sm font-medium text-gray-700">
+                                    Old Version
+                                </label>
+                                <span class="relative group cursor-pointer text-blue-600 font-bold">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                                    </svg>
+                                    <span class="absolute hidden group-hover:block bg-black text-white text-xs rounded px-2 py-1 w-48 -left-1 top-6 z-50">
+                                    Upload the older version of your document here.
+                                    </span>
+                                </span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                <input type="file" id="old-version-input" name="oldVersion" accept=".doc,.docx,.pdf" class="hidden" />
+                                <button type="button" class="bg-white border px-4 py-2 rounded-md" id="old-version-btn">
+                                    Select
+                                </button>
+                                <span id="old-version-input-filename" class="text-gray-500 text-sm truncate w-40 inline-block align-middle">
+                                    No file chosen
+                                </span>
+                                </div>
+                            </div>
+
+                            <!-- New Version Upload -->
+                            <div class="flex flex-col gap-2 w-full md:w-1/2">
+                                <div class="flex items-center gap-2">
+                                <label for="new-version-input" class="text-sm font-medium text-gray-700">
+                                    New Version
+                                </label>
+                                <span class="relative group cursor-pointer text-blue-600 font-bold">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                                    </svg>
+                                    <span class="absolute hidden group-hover:block bg-black text-white text-xs rounded px-2 py-1 w-48 -left-1 top-6 z-50">
+                                    Upload the new version of your document for comparison.
+                                    </span>
+                                </span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                <input type="file" id="new-version-input" name="newVersion" accept=".doc,.docx,.pdf" class="hidden" />
+                                <button type="button" class="bg-white border px-4 py-2 rounded-md" id="new-version-btn">
+                                    Select
+                                </button>
+                                <span id="new-version-input-filename" class="text-gray-500 text-sm truncate w-40 inline-block align-middle">
+                                    No file chosen
+                                </span>
+                                </div>
+                            </div>
+                            </div>
+ 
+                        <div class="flex flex-col md:flex-row gap-2">
+
+                            <!-- Compare by Line Number -->
+                            <div class="relative group w-full md:w-1/2">
+                                <button 
+                                id="compare-line" 
+                                class="w-full bg-blue-600 text-white px-4 py-2 rounded-md opacity-50 cursor-not-allowed flex items-center justify-center"
+                                disabled
+                                >
+                                Compare by Line
+                                </button>
+                                <!-- Tooltip -->
+                                <span class="absolute hidden group-hover:block bg-black text-white text-xs rounded px-2 py-1 w-56 -left-0 top-12 z-50">
+                                Please select both old and new version files before comparing.
+                                </span>
+                            </div>
+
+                            <!-- Compare Tables -->
+                            <div class="relative group w-full md:w-1/2">
+                                <button 
+                                id="compare-tables" 
+                                class="w-full bg-purple-700 text-white px-4 py-2 rounded-md opacity-50 cursor-not-allowed flex items-center gap-2"
+                                disabled
+                                >
+                                Compare by Tables
+                                </button>
+                                <!-- Tooltip -->
+                                <span class="absolute hidden group-hover:block bg-black text-white text-xs rounded px-2 py-1 w-56 -left-0 top-12 z-50">
+                                Please select both old and new version files before comparing.
+                                </span>
+                            </div>
+
+                            </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+
+    <script>
+        // ───────────────────────────────────────────────────────────────────────────
+        // tab switch logic
+        // ───────────────────────────────────────────────────────────────────────────
+        document.querySelectorAll('.tab-button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Tab switching for documentation section
+            const tabButtons = document.querySelectorAll('#documentation .tab-button');
+            const tabContents = {
+            process: document.getElementById('tab-process-content'),
+            compare: document.getElementById('tab-compare-content')
+            };
+
+            tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selected = btn.dataset.tab;
+
+                tabButtons.forEach(b => b.classList.remove('bg-blue-100', 'text-blue-700'));
+                btn.classList.add('bg-blue-100', 'text-blue-700');
+
+                Object.keys(tabContents).forEach(key => {
+                tabContents[key].classList.toggle('hidden', key !== selected);
+                });
+            });
+            });
+
+
+        // ───────────────────────────────────────────────────────────────────────────
+        // folder tab logic
+        // ───────────────────────────────────────────────────────────────────────────
+        const browseBtn = document.getElementById('browse-folder');
+        const folderInput = document.getElementById('folder-input');
+        const folderPath = document.getElementById('folder-path');
+        const processFolder = document.getElementById('process-folder');
+        const processFolderBtn = document.getElementById('process-folder');
+
+        browseBtn.addEventListener('click', () => folderInput.click());
+
+        folderInput.addEventListener('change', e => {
+            const files = Array.from(e.target.files);
+             const hasFiles = files.length > 0;
+            if (!files.length) {
+                folderPath.value = '';
+                processFolder.disabled = true;
+                return;
+            }
+
+            const root = files[0].webkitRelativePath.split('/')[0];
+            folderPath.value = root;
+            // processFolder.disabled = false;
+            processFolderBtn.disabled = !hasFiles;
+            if (hasFiles) {
+                processFolderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                processFolderBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+        processFolder.addEventListener('click', () => {
+            const files = Array.from(folderInput.files);
+            if (!files.length) return;
+            processFolder.disabled = true;
+            processFolder.textContent = 'Processing…';
+
+            const form = new FormData();
+            files.forEach(f => {
+                form.append('files', f, f.webkitRelativePath);
+            });
+
+            fetch('/process-folder', {
+                method: 'POST',
+                body: form
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Network error');
+                return res.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.download = 'document_review_output.xlsx';
+                a.href = url;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            })
+            .catch(err => {
+                alert('Error processing folder: ' + err.message);
+            })
+            .finally(() => {
+                processFolder.disabled = false;
+                processFolder.textContent = 'Submit to Save Output';
+            });
+        });
+
+        // ───────────────────────────────────────────────────────────────────────────
+        // chat tab logic
+        // ───────────────────────────────────────────────────────────────────────────
+        const questionInput = document.getElementById('question');
+        const sendButton = document.getElementById('send-button');
+        const content = document.getElementById('content');
+        const fileInput = document.getElementById('file-input');
+        const progressContainer = document.getElementById('upload-progress-container');
+        const progressBar = document.getElementById('upload-progress');
+        const attachmentPreview = document.getElementById('attachment-preview');
+
+        let autoScrollEnabled = true;
+        let isTyping = false;
+        let currentAnswerDiv = null;
+        let stoppedByUser = false;
+        let dotsInterval;
+        let uploadXHR = null;
+
+        questionInput.addEventListener('input', () => {
+            const hasText = questionInput.value.trim() !== '';
+            const hasFile = fileInput.files.length > 0;
+            if (sendButton.innerText !== 'Stop') {
+                sendButton.disabled = !(hasText || hasFile);
+            }
+            const maxHeight = 150;
+            questionInput.style.height = 'auto';
+            if (questionInput.scrollHeight > maxHeight) {
+                questionInput.style.height = maxHeight + 'px';
+                questionInput.style.overflowY = 'auto';
+            } else {
+                questionInput.style.height = questionInput.scrollHeight + 'px';
+                questionInput.style.overflowY = 'hidden';
+            }
+        });
+
+        function renderAttachment() {
+            attachmentPreview.innerHTML = '';
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                attachmentPreview.classList.add('hidden');
+                return;
+            }
+
+            // Show the container
+            attachmentPreview.classList.remove('hidden');
+
+            // Create the pill UI
+            const pill = document.createElement('div');
+            pill.className = 'flex items-center justify-between bg-white border px-3 py-1 rounded shadow-sm max-w-xs';
+            
+            const fileInfo = document.createElement('span');
+            fileInfo.className = 'truncate text-blue-700';
+            fileInfo.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = '×';
+            removeBtn.className = 'text-red-500 font-bold ml-3';
+            removeBtn.onclick = () => {
+                fileInput.value = '';
+                renderAttachment();
+                sendButton.disabled = questionInput.value.trim() === '';
+            };
+
+            pill.appendChild(fileInfo);
+            pill.appendChild(removeBtn);
+            attachmentPreview.appendChild(pill);
+        }
+
+
+        fileInput.addEventListener('change', () => {
+            renderAttachment();
+            sendButton.disabled = false;
+        });
+
+        questionInput.addEventListener('dragover', e => {
+            e.preventDefault();
+            questionInput.classList.add('dragover');
+        });
+        questionInput.addEventListener('dragleave', e => {
+            e.preventDefault();
+            questionInput.classList.remove('dragover');
+        });
+        questionInput.addEventListener('drop', e => {
+            e.preventDefault();
+            questionInput.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const dt = new DataTransfer();
+                Array.from(files).forEach(f => dt.items.add(f));
+                fileInput.files = dt.files;
+                renderAttachment();
+                sendButton.disabled = false;
+            }
+        });
+
+        function showDots(answerDiv) {
+            let dots = '';
+            scrollToBottom(true);
+            dotsInterval = setInterval(() => {
+                dots = dots.length < 3 ? dots + '.' : '';
+                answerDiv.innerText = `Working on it${dots}`;
+            }, 500);
+        }
+
+        content.addEventListener('scroll', () => {
+            if (isTyping) {
+                const atBottom = content.scrollTop + content.clientHeight >= content.scrollHeight - 10;
+                autoScrollEnabled = atBottom;
+            }
+        });
+        function scrollToBottom(force = false) {
+            if (autoScrollEnabled || force) {
+                content.scrollTop = content.scrollHeight;
+            }
+        }
+
+        function showWelcomeMessage() {
+        const conversation = document.getElementById('conversation');
+
+        if (conversation.children.length === 0) {
+            const wrapper = document.createElement('div');
+            wrapper.id = 'greeting-wrapper'
+            wrapper.className = 'flex flex-col mt-24 items-center justify-center text-center px-4 py-6 z-50';
+
+            const greeting = document.createElement('div');
+            greeting.id = 'greeting-message';
+            greeting.className = 'text-xl md:text-4xl mb-2 font-bold raleway text-black';
+            greeting.innerText = 'Hi! How can I help you today?';
+
+            const note = document.createElement('div');
+            note.className = 'text-gray-500 text-sm max-w-md raleway text-black';
+            note.innerText = 'Start by typing your question or try uploading a document.';
+
+            wrapper.appendChild(greeting);
+            wrapper.appendChild(note);
+            conversation.appendChild(wrapper);
+        }
+        }
+
+
+        questionInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendButton.click();
+            }
+        });
+
+        document.getElementById('upload-question-form').onsubmit = function(e) {
+            e.preventDefault();
+            const greetingDiv = document.getElementById('greeting-wrapper');
+            if (greetingDiv) greetingDiv.remove();
+
+            if (sendButton.innerText === 'Stop') {
+                stoppedByUser = true;
+                if (uploadXHR) uploadXHR.abort();
+                clearInterval(dotsInterval);
+                if (currentAnswerDiv) currentAnswerDiv.innerText = 'Stopped by user.';
+                questionInput.value = '';
+                const textarea = document.getElementById('question');
+
+                textarea.addEventListener('input', () => {
+                    textarea.style.height = 'auto'; 
+                    textarea.style.height = `${textarea.scrollHeight}px`; 
+                });
+
+                sendButton.innerText = 'Send';
+                sendButton.disabled = true;
+                progressContainer.classList.add('opacity-100'); 
+
+                setTimeout(() => {
+                progressContainer.classList.add('transition-opacity', 'duration-500');
+                progressContainer.classList.remove('opacity-100');
+                progressContainer.classList.add('opacity-0');
+
+                // Optional: fully hide it after fade completes
+                setTimeout(() => {
+                    progressContainer.style.display = 'none';
+                }, 600);
+                }, 500); // delay after upload completes
+
+                fileInput.value = '';
+                renderAttachment();
+                return;
+            }
+
+            const formData = new FormData(e.target);
+            const question = questionInput.value.trim();
+            const file = fileInput.files[0];
+            const conversation = document.getElementById('conversation');
+
+            // Add user's message (RIGHT aligned)
+            const userWrapper = document.createElement('div');
+            userWrapper.className = 'flex justify-end';
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bg-blue-600 text-white px-4 py-2 rounded-2xl rounded-br-none max-w-[80%] text-sm shadow-sm whitespace-pre-line';
+            userBubble.innerText = file ? `${file.name}\n${question}` : question;
+
+            userWrapper.appendChild(userBubble);
+            conversation.appendChild(userWrapper);
+
+            questionInput.value = '';
+            questionInput.style.height = '25px';
+            sendButton.innerText = 'Stop';
+
+            scrollToBottom(true);
+
+            // Add AI's response placeholder (LEFT aligned)
+            const aiWrapper = document.createElement('div');
+            aiWrapper.className = 'flex justify-start';
+
+            const aiBubble = document.createElement('div');
+            aiBubble.className = 'bg-gray-300 text-black px-4 py-2 rounded-2xl rounded-bl-none max-w-[80%] text-sm shadow-sm whitespace-pre-line';
+
+            aiWrapper.appendChild(aiBubble);
+            conversation.appendChild(aiWrapper);
+
+            currentAnswerDiv = aiBubble;
+            isTyping = true;
+            showDots(aiBubble);
+
+            const xhr = new XMLHttpRequest();
+            uploadXHR = xhr;
+            xhr.open('POST', '/process', true);
+            xhr.responseType = 'json';
+
+            xhr.upload.onprogress = function(evt) {
+                if (evt.lengthComputable) {
+                    const pct = Math.round(evt.loaded / evt.total * 100);
+                    progressContainer.style.display = 'block';
+                    progressBar.value = pct;
+                }
+            };
+
+            xhr.onload = function() {
+                clearInterval(dotsInterval);
+                progressContainer.style.display = 'none';
+                let data = xhr.response || {};
+                let aiAnswer = data.answer || 'No response.';
+                aiAnswer = aiAnswer.replace(
+                    /\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g,
+                    '<a href="$2" target="_blank" class="text-blue-600 underline">$1</a>'
+                );
+                aiBubble.innerHTML = aiAnswer;
+
+                sendButton.innerText = 'Send';
+                sendButton.disabled = questionInput.value.trim() === '';
+                fileInput.value = '';
+                renderAttachment();
+
+                currentAnswerDiv = null;
+                isTyping = false;
+                autoScrollEnabled = true;
+                scrollToBottom();
+            };
+
+            xhr.onerror = function() {
+                clearInterval(dotsInterval);
+                aiBubble.innerText = 'Something went wrong.';
+            };
+
+            xhr.send(formData);
+        };
+
+        document.getElementById('attach-button').addEventListener('click', function () {
+        const fileInput = document.getElementById('file-input');
+        if (fileInput) fileInput.click();
+        });
+
+
+        // ───────────────────────────────
+        // Save user conversation
+        // ───────────────────────────────
+        (function () {
+        // Serialize just the conversation, not the whole DOM
+        function serializeConversation() {
+            const el = document.getElementById('conversation');
+            if (!el) return '';
+
+            // Clone so we can safely mutate for the snapshot
+            const clone = el.cloneNode(true);
+
+            // Keep last N bubbles to avoid size limits
+            const children = Array.from(clone.children).filter(n => n.nodeType === 1);
+            const MAX = 50; // last 50 entries
+            if (children.length > MAX) {
+            children.slice(0, children.length - MAX).forEach(c => c.remove());
+            }
+
+            // Add "User"/"AI" labels per message wrapper
+            Array.from(clone.children).forEach(wrapper => {
+            if (!(wrapper instanceof HTMLElement)) return;
+
+            let role = null;
+            if (wrapper.classList.contains('justify-end')) role = 'User:';
+            else if (wrapper.classList.contains('justify-start')) role = 'AI:';
+
+            if (!role) return; // skip non-message elements (e.g., greeting)
+
+            const label = document.createElement('div');
+            // Tailwind-ish classes for small, subtle label
+            label.className = 'text-xs text-gray-600 mb-1 font-semibold';
+            label.textContent = role;
+
+            // Insert label before the bubble content inside each wrapper
+            wrapper.insertBefore(label, wrapper.firstChild);
+            });
+
+            return '<!DOCTYPE html>\n' + clone.outerHTML;
+        }
+
+        function sendViaBeacon(html) {
+            // Prefer JSON; Flask will read request.is_json
+            const blob = new Blob([JSON.stringify({ html })], { type: 'application/json' });
+            return navigator.sendBeacon('/save_conversation', blob);
+        }
+
+        async function sendViaFetch(html) {
+            // keepalive helps during tab close/navigation
+            try {
+            await fetch('/save_conversation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ html }),
+                keepalive: true
+            });
+            } catch (_) { /* ignore */ }
+        }
+
+        function saveConversation() {
+            const html = serializeConversation();
+            if (!html) return;
+            // Try beacon first; if it refuses (e.g. payload too big), fall back to fetch keepalive
+            const ok = ('sendBeacon' in navigator) && sendViaBeacon(html);
+            if (!ok) sendViaFetch(html);
+        }
+
+        // Fire when page is being hidden (works better than unload, supports bfcache)
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') saveConversation();
+        });
+
+        // Extra safety on pagehide (esp. Safari)
+        window.addEventListener('pagehide', saveConversation, { capture: true });
+
+        // Optional: manual save button for testing
+        window.debugSaveConversation = saveConversation;
+        })();
+
+        
+
+        window.addEventListener('DOMContentLoaded', showWelcomeMessage);
+
+        // ───────────────────────────────
+        // Document Compare logic
+        // ───────────────────────────────
+        document.addEventListener('DOMContentLoaded', function () {
+        const oldInput = document.getElementById('old-version-input');
+        const newInput = document.getElementById('new-version-input');
+        const oldBtn = document.getElementById('old-version-btn');
+        const newBtn = document.getElementById('new-version-btn');
+        const oldFileNameSpan = document.getElementById('old-version-input-filename');
+        const newFileNameSpan = document.getElementById('new-version-input-filename');
+        const compareLineBtn = document.getElementById('compare-line');
+        const compareTablesBtn = document.getElementById('compare-tables');
+        const docForm = document.getElementById('document-form');
+
+        function setBtnEnabled(btn, enabled) {
+            if (!btn) return;
+            btn.disabled = !enabled;
+            btn.classList.toggle('opacity-50', !enabled);
+            btn.classList.toggle('cursor-not-allowed', !enabled);
+        }
+
+        function updateCompareUI() {
+            if (oldFileNameSpan) oldFileNameSpan.textContent = oldInput?.files[0]?.name || 'No file chosen';
+            if (newFileNameSpan) newFileNameSpan.textContent = newInput?.files[0]?.name || 'No file chosen';
+            const ready = !!(oldInput?.files.length && newInput?.files.length);
+            setBtnEnabled(compareLineBtn, ready);
+            setBtnEnabled(compareTablesBtn, ready);
+        }
+
+        if (oldBtn) oldBtn.addEventListener('click', () => { if (oldInput) { oldInput.value = ''; oldInput.click(); } });
+        if (newBtn) newBtn.addEventListener('click', () => { if (newInput) { newInput.value = ''; newInput.click(); } });
+
+        if (oldInput) oldInput.addEventListener('change', updateCompareUI);
+        if (newInput) newInput.addEventListener('change', updateCompareUI);
+
+        async function sendComparison(mode) {
+            const btn = mode === 'line' ? compareLineBtn : compareTablesBtn;
+            setBtnEnabled(btn, false);
+            btn.textContent = 'Processing…';
+
+            const formData = new FormData(docForm);
+            formData.append('mode', mode);
+
+            try {
+            const res = await fetch('/process-document', { method: 'POST', body: formData });
+            if (!res.ok) throw new Error(await res.text());
+            const blob = await res.blob();
+            const filename = mode === 'line' ? 'revision_by_line.docx' : 'revision_tables.docx';
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+            } catch (err) {
+            alert('Error: ' + err.message);
+            } finally {
+            updateCompareUI(); // restore enabled state based on selections
+            compareLineBtn.textContent = 'Compare by Line';
+            compareTablesBtn.textContent = 'Compare by Tables';
+            }
+        }
+
+        if (compareLineBtn) compareLineBtn.addEventListener('click', () => sendComparison('line'));
+        if (compareTablesBtn) compareTablesBtn.addEventListener('click', () => sendComparison('table'));
+
+        updateCompareUI();
+        });
+
+
+        async function sendComparison(mode) {
+            const btn = mode === 'line' ? compareLineBtn : compareTablesBtn;
+            btn.disabled = true;
+            btn.textContent = 'Processing…';
+            const formData = new FormData(docForm);
+            formData.append('mode', mode);
+
+            try {
+                const res = await fetch('/process-document', {
+                    method: 'POST',
+                    body: formData
+                });
+                if (!res.ok) throw new Error(await res.text());
+                const blob = await res.blob();
+                const filename = mode === 'line' ? 'revision_by_line.docx' : 'revision_tables.docx';
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                alert('Error: ' + err.message);
+            } finally {
+                compareLineBtn.disabled = !(oldInput.files.length && newInput.files.length);
+                compareTablesBtn.disabled = !(oldInput.files.length && newInput.files.length);
+                compareLineBtn.textContent = 'Compare by Line Number';
+                compareTablesBtn.textContent = 'Compare Tables';
+            }
+        }
+        if (compareLineBtn) compareLineBtn.addEventListener('click', () => sendComparison('line'));
+        if (compareTablesBtn) compareTablesBtn.addEventListener('click', () => sendComparison('table'));
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.10.1/lottie.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        lottie.loadAnimation({
+        container: document.getElementById('lottie-animation'),
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: "{{ url_for('static', filename='chatbot.json') }}"
+        });
+    });
+    </script>
+</body>
+</html>

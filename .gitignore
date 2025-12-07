@@ -1,0 +1,11 @@
+results/
+feedback/
+Scripts/__pycache__/
+Scripts/Preps/documents/
+Scripts/Preps/TextFiles/
+Scripts/conversations/
+Scripts/ChatBid/__pycache__/
+Scripts/ClientDocumentReview/__pycache__/
+Scripts/DocumentRevision/__pycache__/
+
+node_modules
